@@ -1,0 +1,17 @@
+$ ./check
+ceilings 7105100 6457777 5334686
+11:6 13:8 15:24 17:38 19:126 21:184 23:640 25:918 27:3286 29:4644 31:17180 33:23954 35:91010 37:125680 39:487808
+states 5238271
+iteration 83, x[root] 2142863949
+minimum integer slack 626669
+PASS
+$ ./check --damage  # negative control; expect exit 1, last lines
+iteration 83, x[root] 2142863949
+FAIL: no strict contraction
+$ ./audit
+755508 exclusions, 10476542 transitions and 5238271 suffix labels: PASS
+$ python3 -ISB geometry.py
+[('A necessary', 5835), ('B necessary', 1), ('adjacent', 7264), ('connected', 37198), ('hole', 32671), ('opposite', 1), ('triple', 34)]
+PASS
+$ python3 -ISB shift.py
+139344 sets; 39184 sources; 161 contours; 4 max witnesses; PASS
